@@ -1,0 +1,41 @@
+[package]
+name = "lockout"
+version = "0.1.0"
+description = "Lockout: SOL timelock vault. Instant moves only to the recovery address; everything else waits."
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "lockout"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+# short delays for devnet testing; mainnet builds must NOT enable this
+devnet = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=1.2.1"
+anchor-spl = "=1.2.1"
+
+[dev-dependencies]
+litesvm = "0.18.3"
+solana-message = "4.2.4"
+solana-transaction = "4.1.5"
+solana-signer = "3.0.0"
+solana-keypair = "3.0.1"
+solana-account = "4.3"
+solana-clock = "3"
+solana-program-pack = "3"
+spl-token-interface = "2.0.0"
+solana-system-interface = { version = "3", features = ["bincode"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+test-ledger/
+.anchor/
+.impeccable/
+watch-*.json
+bekci-*.json
+*-keypair.json
+.env
+.env.*
