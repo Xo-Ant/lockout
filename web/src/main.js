@@ -454,6 +454,7 @@ function topbar() {
     <div class="brand" data-act="home">${LOGO} Lockout</div>
     ${S.net ? `<span class="net ${S.net.test ? "" : "main"}">${esc(S.net.label)}</span><button class="link" data-act="change-net">change network</button>` : ""}
     <span class="spacer"></span>
+    <a class="toplink" href="./demo.html">Demo</a>
     <a class="toplink" href="#/docs">Docs</a>
     ${S.net && !S.docs ? wallet : ""}
   </header>`;
@@ -479,7 +480,7 @@ function viewGate() {
       <div class="rise">
         <h1>Your key can be stolen.<br><span class="dim">Your SOL still waits.</span></h1>
         <p class="lead">Every withdrawal sits out a delay you choose. Until it ends, one button sends everything to your cold wallet.</p>
-        <div class="hero-cta"><button class="go" data-act="net" data-net="devnet">Try it on devnet</button><a href="#/docs/how">How it works</a><a href="#/docs/different">What makes it different</a></div>
+        <div class="hero-cta"><button class="go" data-act="net" data-net="devnet">Try it on devnet</button><a href="./demo.html">Rob the demo vault</a><a href="#/docs/how">How it works</a><a href="#/docs/different">What makes it different</a></div>
       </div>
       ${specimen}
     </section>

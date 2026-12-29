@@ -28,6 +28,7 @@
 - [The three keys](#the-three-keys)
 - [Threat model](#threat-model)
 - [What makes it different](#what-makes-it-different)
+- [Try the demo](#try-the-demo)
 - [Try it on devnet](#try-it-on-devnet)
 - [Repository layout](#repository-layout)
 - [On-chain program](#on-chain-program)
@@ -129,6 +130,14 @@ At the exact unlock moment there is no guaranteed winner between a withdrawal an
 
 A comparison with multisigs, hardware wallets and exchanges is in the site's docs (`#/docs/different`).
 
+## Try the demo
+
+`demo.html` lets you play the thief: one full-screen vault, four attacks, and a clock you can drag. It needs no wallet.
+It is a simulation that follows the program's checks (`src/demo/sim.js`); it does not run the on-chain program.
+Every move is signed and verified with a real Ed25519 key made in the tab (`src/demo/signed.js`), and a small lab lets
+you try to fake a signature. The lab also shows Falcon-512, a post-quantum scheme, for comparison only: the real
+program does not use it. Locally: `npm run dev`, then `http://localhost:5220/demo.html`.
+
 ## Try it on devnet
 
 1. Install a Solana wallet extension (any Wallet Standard wallet) and switch it to devnet.
@@ -153,6 +162,7 @@ web/                         Static website (Vite, no framework)
   src/main.js                UI, network gate, transaction flow
   src/vault.js               Instruction encoders, account decoder, PDAs, limits, errors
   src/docs.js                In-site documentation (#/docs)
+  demo.html, src/demo/       "Rob this vault": the simulated demo, no wallet or network
   src/wallet.js              Wallet Standard connection
   src/dev-wallet.js          Localnet-only test wallet (never in production builds)
   watch.mjs                  Watcher: alerts on requests, holds no keys
@@ -339,7 +349,7 @@ first and sent with a priority fee. Options: `--net devnet|mainnet|localnet`, `-
 |---|---|---|
 | Program | `cd program && ./build.sh test` | All instructions, address rules, delays, expiry, rescue, sweeps (litesvm) |
 | Mainnet constants | included above | The mainnet build's limits |
-| Unit | `cd web && npm test` | Encoders and decoder against the IDL |
+| Unit | `cd web && npm test` | Encoders and decoder against the IDL; the demo's rules and signatures |
 | End-to-end, localnet | `cd web && npm run e2e` | Full flows against a local validator |
 | End-to-end, devnet | see below | Same flows on devnet with 1/10 amounts |
 | Rescue CLI | `cd web && node test/rescue-cli.mjs` | `rescue.mjs` actions on localnet |

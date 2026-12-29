@@ -30,6 +30,6 @@ const noDevWallet = {
 export default defineConfig({
   base: "./",
   plugins: [stripLocalCsp, noDevWallet],
-  build: { chunkSizeWarningLimit: 1200, sourcemap: true },
+  build: { chunkSizeWarningLimit: 1200, sourcemap: true, rollupOptions: { input: ["index.html", "demo.html"] } },
   server: { port: 5220, strictPort: true },
 });
