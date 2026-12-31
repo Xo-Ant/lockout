@@ -234,7 +234,7 @@ function setTime(to) {
 }
 let last = 0;
 function frame(t) {
-  const dt = Math.min(0.1, (t - last) / 1000);
+  const real = (t - last) / 1000, dt = Math.min(0.1, real);
   last = t;
   if (rewind) {
     rewind.t = Math.min(1, rewind.t + dt / (calm.matches ? 0.01 : REWIND_SECONDS));
@@ -242,7 +242,7 @@ function frame(t) {
     sim.now = rewind.from + (rewind.to - rewind.from) * e;
     if (rewind.t === 1) { rewind = null; running = true; paint(); } else paintTime();
   } else if (running && !held && pending()) setTime(sim.now + (dt * DELAY) / RUN_SECONDS);
-  drawSeam(dt);
+  drawSeam(real); // not capped, so the sweep also finishes on time at a low frame rate
   requestAnimationFrame(frame);
 }
 function rewindNow() {

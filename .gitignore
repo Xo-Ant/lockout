@@ -9,3 +9,4 @@ bekci-*.json
 *-keypair.json
 .env
 .env.*
+.vercel/

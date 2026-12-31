@@ -132,6 +132,8 @@ A comparison with multisigs, hardware wallets and exchanges is in the site's doc
 
 ## Try the demo
 
+Live: **https://lockout-psi.vercel.app/demo**
+
 `demo.html` lets you play the thief: one full-screen vault, four attacks, and a clock you can drag. It needs no wallet.
 It is a simulation that follows the program's checks (`src/demo/sim.js`); it does not run the on-chain program.
 Every move is signed and verified with a real Ed25519 key made in the tab (`src/demo/signed.js`), and a small lab lets

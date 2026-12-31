@@ -32,7 +32,7 @@ button { font: 650 17px/1.2 var(--face); color: inherit; cursor: pointer; border
 .night .tag, .night .sub { color: var(--pale-soft); }
 .line { font-size: clamp(34px, 5.6vw, 84px); line-height: 1; font-weight: 720; font-stretch: 116%; letter-spacing: -0.035em; text-align: center; text-wrap: balance; margin-top: clamp(4px, 2.2svh, 26px); }
 .sub { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.4; color: var(--ink-soft); text-align: center; text-wrap: balance; max-width: 56ch; margin-top: 14px; min-height: 1.4em; }
-.lock { flex: 1 1 0; min-height: 0; width: 100%; margin-top: clamp(10px, 3svh, 34px); overflow: visible; transform-origin: 50% 90%; }
+.lock { flex: 1 1 0; min-height: 0; max-height: 640px; width: 100%; margin-top: clamp(10px, 3svh, 34px); overflow: visible; transform-origin: 50% 90%; }
 .lock path { fill: none; stroke-width: 15; }
 .ghost { stroke: var(--day-2); }
 .arc { stroke: var(--green); stroke-dasharray: 1 1; }
@@ -46,8 +46,8 @@ button { font: 650 17px/1.2 var(--face); color: inherit; cursor: pointer; border
 /* The money leaves its shackles and goes to whoever won. */
 .body, .arches { transition: transform 0.95s var(--ease), opacity 0.5s; }
 [data-outcome] .body { transform: none; }
-[data-outcome="saved"] .body { transform: translateX(330px); }
-[data-outcome="lost"] .body { transform: translateX(-330px); }
+[data-outcome="saved"] .body { transform: translateX(250px) scale(0.7); transform-origin: 352px 398px; }
+[data-outcome="lost"] .body { transform: translateX(-250px) scale(0.7); transform-origin: 48px 398px; }
 [data-outcome="saved"] .arches, [data-outcome="lost"] .arches { transform: translateY(26px); opacity: 0.45; }
 
 /* Opening: the shackles close one after another, each taking longer than the last. */
@@ -155,9 +155,6 @@ h2 { font-size: clamp(32px, 4.6vw, 64px); line-height: 1; font-weight: 720; font
   .acts { inset: auto 0 14px; justify-content: flex-start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
   .acts button { white-space: nowrap; font-size: 14px; }
   .live { display: none; }
-  /* no room beside the shackles: the money drops out below them, toward the winner's side */
-  [data-outcome="saved"] .body { transform: translate(24px, 26px) scale(0.58); transform-origin: 352px 398px; }
-  [data-outcome="lost"] .body { transform: translate(-24px, 26px) scale(0.58); transform-origin: 48px 398px; }
   .proof, .real { padding: 72px 18px 0; }
   .real { padding-bottom: 72px; }
   .schemes { flex-direction: column; }
@@ -165,6 +162,11 @@ h2 { font-size: clamp(32px, 4.6vw, 64px); line-height: 1; font-weight: 720; font
   .bytes { padding: 0 16px 16px; }
   .bytes[data-scheme="ed25519"] { grid-template-columns: repeat(8, 1fr); }
   .bytes[data-scheme="falcon512"] { grid-template-columns: repeat(18, 1fr); gap: 2px; }
+}
+/* no room beside the shackles: the money drops out below them, toward the winner's side */
+@media (max-width: 820px), (max-aspect-ratio: 3/2) {
+  [data-outcome="saved"] .body { transform: translateX(24px) scale(0.58); transform-origin: 352px 398px; }
+  [data-outcome="lost"] .body { transform: translateX(-24px) scale(0.58); transform-origin: 48px 398px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
